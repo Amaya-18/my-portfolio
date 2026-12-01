@@ -44,10 +44,10 @@ export default function Gallery({ events }) {
         setSelectedEvent(null);
       } else if (event.key === 'ArrowLeft' && selectedEvent.images.length > 1) {
         event.preventDefault();
-        showPreviousImage();
+        setActiveImageIndex((index) => (index - 1 + selectedEvent.images.length) % selectedEvent.images.length);
       } else if (event.key === 'ArrowRight' && selectedEvent.images.length > 1) {
         event.preventDefault();
-        showNextImage();
+        setActiveImageIndex((index) => (index + 1) % selectedEvent.images.length);
       } else if (event.key === 'Tab') {
         const dialog = document.querySelector('.gallery-dialog');
         const focusableElements = dialog?.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
@@ -125,7 +125,7 @@ export default function Gallery({ events }) {
               type="button"
               className="gallery-card"
               key={event.id}
-              aria-label={`View ${event.title}, ${event.images.length} photos`}
+              aria-label={`View ${event.title}, ${event.images.length} ${event.images.length === 1 ? 'photo' : 'photos'}`}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -134,8 +134,8 @@ export default function Gallery({ events }) {
               onClick={() => openEvent(event)}
             >
               <span className="gallery-card-image">
-                <img src={event.cover} alt="" width="1200" height="900" loading="lazy" decoding="async" />
-                <span className="gallery-photo-count">{event.images.length} photos</span>
+                <img src={event.cover} alt={event.images[0]?.alt || ''} width="1200" height="900" loading="lazy" decoding="async" />
+                <span className="gallery-photo-count">{event.images.length} {event.images.length === 1 ? 'photo' : 'photos'}</span>
               </span>
               <span className="gallery-card-content">
                 <span className="gallery-card-meta">
@@ -242,7 +242,7 @@ export default function Gallery({ events }) {
               </div>
 
               {selectedEvent.images.length > 1 && (
-                <div className="gallery-thumbnails" aria-label="Choose a photo">
+                <div className="gallery-thumbnails" role="group" aria-label="Choose a photo">
                   {selectedEvent.images.map((image, index) => (
                     <button
                       type="button"
