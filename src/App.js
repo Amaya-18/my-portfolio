@@ -11,7 +11,9 @@ import Contact from './Components/Contact';
 import Experience from './Components/Experience';
 import Skills from './Components/Skills';
 import Loader from './Components/Loader';
+import Gallery from './Components/Gallery';
 import { portfolioData } from './data/portfolioData';
+import { galleryEvents } from './data/gallery';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +37,7 @@ function App() {
         <Projects data={portfolioData} />
         <Skills data={portfolioData.skills} />
         <Certifications data={portfolioData.certifications} />
+        <Gallery events={galleryEvents} />
         <Contact data={portfolioData.person} />
       </main>
     </div>

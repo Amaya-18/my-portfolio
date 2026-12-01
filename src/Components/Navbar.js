@@ -7,7 +7,7 @@ export default function Navbar() {
   const [active, setActive] = useState('about');
 
   useEffect(() => {
-    const sections = ['about', 'experience', 'projects', 'skills', 'contact'];
+    const sections = ['about', 'experience', 'projects', 'skills', 'gallery', 'contact'];
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)), { rootMargin: '-30% 0px -60% 0px' });
     sections.forEach((id) => document.getElementById(id) && observer.observe(document.getElementById(id)));
     return () => observer.disconnect();
@@ -20,7 +20,7 @@ export default function Navbar() {
 
       <button className="navbar-menu" type="button" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       <ul className="navbar-links" aria-label="Primary navigation">
-        {['about', 'experience', 'projects', 'skills', 'contact'].map((item) => <li key={item}><a className={active === item ? 'active' : ''} href={`#${item}`} onClick={close}>{item}</a></li>)}
+        {['about', 'experience', 'projects', 'skills', 'gallery', 'contact'].map((item) => <li key={item}><a className={active === item ? 'active' : ''} href={`#${item}`} onClick={close}>{item}</a></li>)}
         <li>
           <a href="/cv.pdf" target="_blank" rel="noreferrer" className="nav-cv">
             CV <ArrowDownToLine size={14} />
