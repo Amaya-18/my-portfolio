@@ -51,15 +51,23 @@ Special thanks: Mr. Keerthi Kodithuwakku, Chairman and CEO of Jendo Innovations,
     images: [
       {
         src: '/images/gallery/jendo-national-ai-expo-2026/jendo-01.jpg',
-        alt: 'Amaya working at the JENDO exhibition stand at the National AI Expo 2026, with the JENDO device and vascular health report on screen',
+        alt: 'Amaya standing in front of the National AI Expo 2026 backdrop wearing an exhibitor badge',
       },
       {
         src: '/images/gallery/jendo-national-ai-expo-2026/jendo-02.jpg',
-        alt: 'Amaya presenting JENDO to visitors at the National AI Expo 2026',
+        alt: 'Amaya at the JENDO exhibition stand beside a visitor and display screen',
       },
       {
         src: '/images/gallery/jendo-national-ai-expo-2026/jendo-03.jpg',
-        alt: 'Amaya at the National AI Expo 2026 entrance wearing an exhibitor badge',
+        alt: 'Amaya speaking with visitors at the JENDO exhibition stand',
+      },
+      {
+        src: '/images/gallery/jendo-national-ai-expo-2026/jendo-04.jpg',
+        alt: 'Amaya seated at the JENDO stand beside a laptop and vascular health display',
+      },
+      {
+        src: '/images/gallery/jendo-national-ai-expo-2026/jendo-05.jpg',
+        alt: 'Amaya presenting JENDO to visitors at the exhibition stand',
       },
     ],
   },
