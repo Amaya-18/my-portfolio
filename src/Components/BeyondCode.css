@@ -35,6 +35,8 @@
 .beyond-code-embed-facade > img { height: 100%; object-fit: contain; opacity: .8; position: absolute; width: 100%; }
 .beyond-code-load-embed { align-items: center; background: var(--maroon); border: 0; border-radius: 999px; color: white; cursor: pointer; display: flex; gap: .5rem; padding: .8rem 1.1rem; position: relative; }
 .beyond-code-embed-facade [role="status"] { background: rgba(53, 19, 39, .88); color: white; padding: 1rem; position: relative; }
+.beyond-code-video-error { color: var(--ink-soft); font-size: .82rem; padding-top: .6rem; }
+.beyond-code-video-error a { color: var(--maroon); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
 .beyond-code-viewer-footer { align-items: flex-start; display: flex; gap: 1rem; justify-content: space-between; padding: .9rem 0; }
 .beyond-code-caption { color: var(--ink-soft); font-size: .9rem; max-width: 54rem; white-space: pre-line; }
 .beyond-code-counter { color: var(--muted); flex: 0 0 auto; font-size: .78rem; font-weight: 700; }

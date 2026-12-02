@@ -43,6 +43,7 @@ export default function BeyondCode({ items }) {
   const [selectedItem, setSelectedItem] = useState(null);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [embedLoaded, setEmbedLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const closeButtonRef = useRef(null);
   const videoRef = useRef(null);
@@ -58,18 +59,21 @@ export default function BeyondCode({ items }) {
   const openItem = (item) => {
     setActiveMediaIndex(0);
     setEmbedLoaded(false);
+    setVideoError(false);
     setSelectedItem(item);
   };
 
   const closeItem = () => {
     videoRef.current?.pause();
     setEmbedLoaded(false);
+    setVideoError(false);
     setSelectedItem(null);
   };
 
   const selectMedia = (index) => {
     videoRef.current?.pause();
     setEmbedLoaded(false);
+    setVideoError(false);
     setActiveMediaIndex(index);
   };
 
@@ -96,16 +100,19 @@ export default function BeyondCode({ items }) {
         event.preventDefault();
         videoRef.current?.pause();
         setEmbedLoaded(false);
+        setVideoError(false);
         setSelectedItem(null);
       } else if (event.key === 'ArrowLeft' && selectedItem.media.length > 1) {
         event.preventDefault();
         videoRef.current?.pause();
         setEmbedLoaded(false);
+        setVideoError(false);
         setActiveMediaIndex((index) => (index - 1 + selectedItem.media.length) % selectedItem.media.length);
       } else if (event.key === 'ArrowRight' && selectedItem.media.length > 1) {
         event.preventDefault();
         videoRef.current?.pause();
         setEmbedLoaded(false);
+        setVideoError(false);
         setActiveMediaIndex((index) => (index + 1) % selectedItem.media.length);
       } else if (event.key === 'Tab') {
         const dialog = document.querySelector('.beyond-code-dialog');
@@ -280,8 +287,9 @@ export default function BeyondCode({ items }) {
                     preload="metadata"
                     poster={activeMedia.poster}
                     aria-label={activeMedia.alt}
+                    onError={() => setVideoError(true)}
                   >
-                    <source src={activeMedia.src} />
+                    <source src={activeMedia.src} type="video/mp4" />
                     Your browser does not support embedded videos.
                   </video>
                 )}
@@ -335,6 +343,11 @@ export default function BeyondCode({ items }) {
                   </>
                 )}
               </div>
+              {activeMedia.type === 'video' && videoError && (
+                <p className="beyond-code-video-error" role="alert">
+                  The video could not be played here. <a href={activeMedia.src} target="_blank" rel="noreferrer">Open the video directly</a>.
+                </p>
+              )}
 
               <div className="beyond-code-viewer-footer">
                 <p className="beyond-code-caption">{selectedItem.caption}</p>
